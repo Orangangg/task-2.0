@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Современный менеджер задач</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-check-circle"></i>
+                <h1>TaskFlow</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard">
+                    <a href="#dashboard"><i class="fas fa-home"></i> Обзор</a>
+                </li>
+                <li data-page="active-tasks">
+                    <a href="#active-tasks"><i class="fas fa-tasks"></i> Активные</a>
+                </li>
+                <li data-page="completed-tasks">
+                    <a href="#completed-tasks"><i class="fas fa-check-double"></i> Завершенные</a>
+                </li>
+            </ul>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+                <span>Темная тема</span>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="theme-switch">
+                    <label for="theme-switch"></label>
+                </div>
+            </div>
+        </nav>
+
+        <main class="content">
+            <!-- Страница обзора -->
+            <section id="dashboard" class="page active">
+                <header class="page-header">
+                    <h2>Обзор задач</h2>
+                    <div class="task-stats">
+                        <div class="stat-card">
+                            <span class="stat-number" id="total-tasks">0</span>
+                            <span class="stat-label">Всего задач</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="active-count">0</span>
+                            <span class="stat-label">Активных</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="completed-count">0</span>
+                            <span class="stat-label">Завершенных</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="task-form-container">
+                    <form id="task-form">
+                        <div class="input-group">
+                            <input type="text" id="task-input" placeholder="Добавить новую задачу..." required>
+                            <button type="submit" class="add-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="recent-tasks">
+                    <h3>Недавние задачи</h3>
+                    <ul id="recent-tasks-list" class="task-list">
+                        <!-- Задачи будут добавлены через JavaScript -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Страница активных задач -->
+            <section id="active-tasks" class="page">
+                <header class="page-header">
+                    <h2>Активные задачи</h2>
+                    <div class="filter-container">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="priority-high">Высокий приоритет</button>
+                        <button class="filter-btn" data-filter="priority-medium">Средний приоритет</button>
+                        <button class="filter-btn" data-filter="priority-low">Низкий приоритет</button>
+                    </div>
+                </header>
+
+                <div class="task-form-container">
+                    <form id="active-task-form">
+                        <div class="input-group">
+                            <input type="text" id="active-task-input" placeholder="Добавить новую задачу..." required>
+                            <select id="priority-select">
+                                <option value="low">Низкий</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="high">Высокий</option>
+                            </select>
+                            <button type="submit" class="add-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tasks-container">
+                    <ul id="active-tasks-list" class="task-list">
+                        <!-- Задачи будут добавлены через JavaScript -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Страница завершенных задач -->
+            <section id="completed-tasks" class="page">
+                <header class="page-header">
+                    <h2>Завершенные задачи</h2>
+                    <button id="clear-completed" class="clear-btn">
+                        <i class="fas fa-trash"></i> Очистить все
+                    </button>
+                </header>
+
+                <div class="tasks-container">
+                    <ul id="completed-tasks-list" class="task-list">
+                        <!-- Задачи будут добавлены через JavaScript -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
